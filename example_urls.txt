@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────
+#  XSS Hunter — Target URLs File
+#  One URL per line. Lines starting with # are ignored.
+# ─────────────────────────────────────────────────────────
+#
+#  The scanner automatically injects payloads into every
+#  GET parameter found in each URL.
+#
+#  If a URL has NO parameters, the scanner appends ?q=PAYLOAD
+#
+#  ─ Format examples ─
+#  http://target.com/search?q=test
+#  https://site.com/page?id=1&name=foo
+#  http://app.com/filter?cat=2&sort=asc
+#  http://example.com/page          (no params — scanner adds ?q=)
+#
+# ─────────────────────────────────────────────────────────
+#  LEGAL: Only test systems you own or have written
+#         permission to test. Unauthorized testing is illegal.
+# ─────────────────────────────────────────────────────────
+
+# ── Publicly available vulnerable test targets (legal to scan) ──
+http://testphp.vulnweb.com/search.php?test=query
+http://testphp.vulnweb.com/listproducts.php?cat=1
+http://testphp.vulnweb.com/userinfo.php
+http://testphp.vulnweb.com/artists.php?artist=1
+http://testphp.vulnweb.com/showimage.php?file=./pictures/2.jpg&size=160
+
+# ── Add your authorized targets below ──
+# https://your-target.com/search?q=test
+# https://your-target.com/page?id=1
+# https://your-target.com/filter?cat=2&sort=name

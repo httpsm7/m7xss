@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340">
+  <defs>
+    <!-- Radial glow behind bat -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#1a2e2e" stop-opacity="1"/>
+      <stop offset="40%"  stop-color="#0a1818" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+    </radialGradient>
+    <!-- White glow filter on the bat shape -->
+    <filter id="batGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur2"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="blur3"/>
+      <feMerge>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Subtle inner glow on text -->
+    <filter id="textGlow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="340" fill="url(#bgGlow)"/>
+
+  <!-- Bat silhouette — wide swept wings, jagged tips, torn body cracks -->
+  <g filter="url(#batGlow)">
+    <path fill="white" d="
+      M 300 100
+      C 288 94, 255 76, 218 68
+      C 182 60, 138 58,  98 50
+      C  66 44,  36 34,  12 18
+      L  22 34
+      C  36 44,  55 52,  74 58
+      L  62 63
+      C  84 68, 106 74, 126 84
+      L  114 89
+      C  136 96, 158 108, 174 122
+      L  165 127
+      C  182 138, 198 152, 210 168
+      C  218 178, 224 188, 228 196
+      L  224 200
+      C  228 205, 232 210, 236 214
+      L  232 218
+      C  236 222, 240 226, 244 229
+      L  248 225
+      C  250 229, 252 233, 254 237
+      L  300 234
+
+      L  346 237
+      C  348 233, 350 229, 352 225
+      L  356 229
+      C  360 226, 364 222, 368 218
+      L  364 214
+      C  368 210, 372 205, 376 200
+      L  372 196
+      C  376 188, 382 178, 390 168
+      C  402 152, 418 138, 435 127
+      L  426 122
+      C  442 108, 464 96, 486 89
+      L  474 84
+      C  494 74, 516 68, 538 63
+      L  526 58
+      C  545 52, 564 44, 578 34
+      L  588 18
+      C  564 34, 534 44, 502 50
+      C  462 58, 418 60, 382 68
+      C  345 76, 312 94, 300 100
+      Z
+    "/>
+
+    <!-- Jagged wing-tip cuts LEFT -->
+    <polygon points="88,52  100,49  94,62  82,60"   fill="black"/>
+    <polygon points="124,56 138,53  132,66  120,64"  fill="black"/>
+    <polygon points="52,41   64,37   58,50   48,48"  fill="black"/>
+    <polygon points="30,29   42,25   36,38   26,36"  fill="black"/>
+
+    <!-- Jagged wing-tip cuts RIGHT -->
+    <polygon points="512,52  500,49  506,62  518,60"  fill="black"/>
+    <polygon points="476,56  462,53  468,66  480,64"  fill="black"/>
+    <polygon points="548,41  536,37  542,50  552,48"  fill="black"/>
+    <polygon points="570,29  558,25  564,38  574,36"  fill="black"/>
+
+    <!-- Center inner-bat negative space cutout -->
+    <path fill="black" d="
+      M 300 152
+      C 293 148, 280 142, 268 140
+      C 256 138, 244 139, 236 144
+      C 239 139, 242 133, 248 130
+      L 243 131
+      C 248 127, 254 124, 260 124
+      L 257 127
+      C 264 124, 272 122, 278 124
+      C 281 118, 284 112, 287 106
+      L 288 111
+      C 290 105, 293 99, 296 94
+      L 300 99
+      L 304 94
+      C 307 99, 310 105, 312 111
+      L 313 106
+      C 316 112, 319 118, 322 124
+      C 328 122, 336 124, 343 127
+      L 340 124
+      C 346 124, 352 127, 357 131
+      L 352 130
+      C 358 133, 361 139, 364 144
+      C 356 139, 344 138, 332 140
+      C 320 142, 307 148, 300 152
+      Z
+    "/>
+
+    <!-- Crack / lightning lines across center body -->
+    <line x1="274" y1="183" x2="258" y2="208" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="264" y1="178" x2="250" y2="200" stroke="black" stroke-width="2"   stroke-linecap="round"/>
+    <line x1="326" y1="183" x2="342" y2="208" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="336" y1="178" x2="350" y2="200" stroke="black" stroke-width="2"   stroke-linecap="round"/>
+    <!-- Center vertical split -->
+    <line x1="300" y1="155" x2="300" y2="236" stroke="black" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tool name below logo -->
+  <text
+    x="300" y="278"
+    text-anchor="middle"
+    font-family="'Courier New', monospace"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="10"
+    fill="white"
+    filter="url(#textGlow)"
+    opacity="0.9"
+  >XSS HUNTER</text>
+
+  <!-- Tagline -->
+  <text
+    x="300" y="302"
+    text-anchor="middle"
+    font-family="'Courier New', monospace"
+    font-size="10"
+    letter-spacing="4"
+    fill="#4a8888"
+    opacity="0.85"
+  >ADVANCED PAYLOAD SCANNER v1.0</text>
+</svg>
